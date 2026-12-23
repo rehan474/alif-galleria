@@ -1,6 +1,7 @@
 import {readFile, writeFile} from 'node:fs/promises';
 import {renderSite} from '../components/site.js';
 import {BUSINESS, products} from '../data/site.js';
+import {writeIcons} from './icons.mjs';
 const origin = 'https://www.alifgalleria.com';
 const schema = {
   '@context': 'https://schema.org',
@@ -10,6 +11,7 @@ const schema = {
   url: `${origin}/`,
   description: 'Steel doors, wooden doors, UPVC windows, architectural panels and fabrication at Mattur Main Road, Urgadur Circle, Shivamogga, Karnataka.',
   image: `${origin}/assets/images/brand/hero-poster.jpg`,
+  logo: `${origin}/icon-512.png`,
   telephone: `+${BUSINESS.primary}`,
   contactPoint: [BUSINESS.primary, BUSINESS.secondary].map(number => ({
     '@type': 'ContactPoint', telephone: `+${number}`, contactType: 'sales'
@@ -31,4 +33,5 @@ const template = await readFile(new URL('./index.template.html', import.meta.url
 const html = template.replace('{{SITE_CONTENT}}', renderSite())
   .replace('{{STRUCTURED_DATA}}', JSON.stringify(schema).replaceAll('<', '\\u003c'));
 await writeFile(new URL('../index.html', import.meta.url), html);
+await writeIcons();
 console.log('Generated index.html with static content and business structured data.');

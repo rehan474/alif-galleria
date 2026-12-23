@@ -14,7 +14,7 @@ const sitemap = await readFile('sitemap.xml', 'utf8');
 assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]), [schema.url]);
 assert((await readFile('robots.txt', 'utf8')).includes(`Sitemap: ${schema.url}sitemap.xml`));
 for (const match of html.matchAll(/(?:src|href|poster)="([^"#]+)"/g)) {
-  const path = match[1];
+  const path = match[1].replace(/^\//, '');
   if (!/^(https?:|tel:|data:)/.test(path)) await access(path.split('?')[0]);
 }
 assert(!html.includes('{{SITE_CONTENT}}'));
