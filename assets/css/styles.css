@@ -121,3 +121,65 @@ html{font-size:16px}
 @media(max-width:850px){.google-review-grid{grid-template-columns:1fr 1fr}.google-review:last-child{grid-column:span 2}}
 @media(max-width:600px){.google-reviews{margin-top:34px}.google-reviews-head{flex-direction:column;align-items:stretch;gap:20px}.google-rating strong{font-size:2rem}.google-reviews-btn{justify-content:center;width:100%}.google-review-grid{grid-template-columns:1fr;gap:12px}.google-review:last-child{grid-column:auto}.google-review{padding:22px}.google-review blockquote{font-size:1rem}}
 @media(prefers-reduced-motion:reduce){.google-review,.google-reviews-btn{transition:none}.google-review:hover,.google-reviews-btn:hover{transform:none}}
+
+/* Product pages: steel doors, Tata Pravesh, UPVC windows, fibre/FRP/WPC, partitions & louvers. */
+.footer-grid{grid-template-columns:1.3fr .9fr 1.1fr 1fr}
+.footer-explore-link{display:block;font-size:.8rem;color:#b8c9bf;margin-bottom:10px;transition:color .2s ease,transform .2s ease}
+.footer-explore-link:hover,.footer-explore-link:focus-visible{color:#e1a126;text-decoration:none;transform:translateX(3px)}
+.footer-explore-link:active{transform:translateX(1px)}
+.product-page-link{display:inline-flex;align-items:center;gap:8px;margin:14px 0 16px;align-self:flex-start;font-size:.74rem;font-weight:600;color:var(--dark);border-bottom:1px solid #c9b285;padding-bottom:3px;transition:color .2s ease,border-color .2s ease}
+.product-page-link:hover,.product-page-link:focus-visible{color:var(--accent);border-color:var(--accent);text-decoration:none}
+.product-page-link:active{transform:translateY(1px)}
+.product-page-hero{padding:44px 0 76px;background:linear-gradient(180deg,#f3f0e6,var(--paper))}
+.product-page-hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:54px;align-items:center}
+.product-page-breadcrumb{display:flex;gap:10px;align-items:center;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:26px}
+.product-page-breadcrumb a{color:var(--accent);font-weight:600}
+.product-page-breadcrumb a:hover,.product-page-breadcrumb a:focus-visible{color:var(--dark);text-decoration:none}
+.product-page-hero-copy h1{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:clamp(2.9rem,5vw,4.9rem);line-height:1.05;letter-spacing:-.03em;margin:0 0 26px;color:var(--ink)}
+.product-page-hero-copy h1 em{color:var(--accent)}
+.product-page-hero-copy>p{font-size:1rem;max-width:560px;margin-bottom:32px;color:#3d554b}
+.product-page-note{display:flex;align-items:center;gap:9px;font-size:.72rem;color:var(--muted);margin-top:30px}
+.product-page-figure{margin:0}
+.product-page-figure img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px 18px 18px 4px;box-shadow:0 24px 55px #163c3522}
+.product-page-figure figcaption{font-size:.65rem;color:var(--muted);margin-top:12px}
+.product-page-section{background:var(--paper)}
+.product-page-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.product-page-card{padding:28px;border:1px solid var(--line);border-radius:14px;background:#fffdf7;transition:transform .3s var(--ease),box-shadow .3s ease,border-color .3s ease}
+.product-page-card>span{font-size:.62rem;letter-spacing:.16em;color:var(--accent);font-weight:700}
+.product-page-card h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:1.45rem;margin:14px 0 10px;color:var(--ink)}
+.product-page-card p{font-size:.88rem;color:var(--muted);margin:0}
+@media(hover:hover){.product-page-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px #213b3314;border-color:#c6d1c1}}
+.product-page-card:active{transform:translateY(-1px)}
+.product-page-split{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center;margin-top:64px}
+.product-page-split h2{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:2.4rem;margin:0 0 22px;color:var(--ink)}
+.product-page-list{list-style:none;margin:0;padding:0}
+.product-page-list li{position:relative;padding:14px 0 14px 30px;border-top:1px solid var(--line);font-size:.92rem;color:#3d554b}
+.product-page-list li:before{content:'✳';position:absolute;left:2px;color:var(--accent)}
+.product-page-visit{background:#e9ede5}
+.product-page-visit-panel{display:grid;grid-template-columns:1.3fr .7fr;gap:44px;background:var(--dark);color:#f3f3e8;border-radius:18px;padding:48px;box-shadow:0 24px 60px #163c3530}
+.product-page-visit-panel .eyebrow{color:#cab282}
+.product-page-visit-panel h2{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:2.7rem;line-height:1.12;margin:0 0 18px}
+.product-page-visit-panel h2 em{color:#d3bc8b}
+.product-page-visit-panel p{color:#bfcdc2;font-size:.92rem;max-width:520px;margin-bottom:28px}
+.product-page-visit-panel .text-link{color:#e8ecdf}
+.product-page-visit-panel .text-link:hover,.product-page-visit-panel .text-link:focus-visible{color:#e1a126}
+.product-page-contact{display:flex;flex-direction:column;gap:12px;align-self:center}
+.product-page-contact>span{font-size:.6rem;letter-spacing:.17em;text-transform:uppercase;color:#c9b285}
+.product-page-contact>a{font-size:1.05rem;font-weight:600;color:#f3f3e8;transition:color .2s ease,transform .2s ease}
+.product-page-contact>a:hover,.product-page-contact>a:focus-visible{color:#e1a126;text-decoration:none;transform:translateX(3px)}
+.product-page-contact .product-page-wa{display:inline-flex;align-items:center;gap:10px;margin-top:10px;padding:13px 18px;border-radius:40px;background:#187c49;color:#fff;font-size:.8rem;align-self:flex-start;transition:background .25s ease,transform .25s ease,box-shadow .25s ease}
+.product-page-contact .product-page-wa:hover,.product-page-contact .product-page-wa:focus-visible{background:#12653b;color:#fff;transform:translateY(-2px);box-shadow:0 10px 24px #061e1938}
+.product-page-contact .product-page-wa:active{transform:translateY(0) scale(.98)}
+.product-page-contact .product-page-wa .whatsapp-icon{width:19px;height:19px}
+.product-page-crosslinks{margin-top:56px}
+.product-page-crosslinks h2{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:2rem;margin:0 0 22px;color:var(--ink)}
+.product-page-crosslink-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.product-page-crosslink{display:flex;align-items:center;gap:14px;padding:20px 22px;border:1px solid #d6ded1;border-radius:12px;background:#f8f6f0;transition:transform .3s var(--ease),box-shadow .3s ease,border-color .3s ease}
+.product-page-crosslink span:first-child{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;flex-shrink:0}
+.product-page-crosslink strong{font-size:.92rem;color:var(--ink);flex:1}
+.product-page-crosslink:hover,.product-page-crosslink:focus-visible{transform:translateY(-3px);box-shadow:0 14px 30px #213b3314;border-color:#c9b285;text-decoration:none}
+.product-page-crosslink:active{transform:translateY(-1px)}
+@media(max-width:1100px){.footer-grid{grid-template-columns:1.1fr .9fr 1fr 1fr;gap:28px}.product-page-hero-grid{gap:34px}}
+@media(max-width:850px){.footer-grid{grid-template-columns:1fr 1fr}.product-page-grid{grid-template-columns:1fr 1fr}.product-page-card:last-child{grid-column:span 2}.product-page-split{grid-template-columns:1fr;gap:34px}.product-page-visit-panel{grid-template-columns:1fr;padding:36px}}
+@media(max-width:600px){.footer-grid{grid-template-columns:1fr}.product-page-hero{padding:28px 0 52px}.product-page-hero-grid{grid-template-columns:1fr;gap:30px}.product-page-hero-copy h1{font-size:2.7rem}.product-page-grid{grid-template-columns:1fr}.product-page-card:last-child{grid-column:auto}.product-page-visit-panel{padding:28px 22px}.product-page-visit-panel h2{font-size:2.1rem}.product-page-crosslink-grid{grid-template-columns:1fr}.product-page-crosslink{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.product-page-card,.product-page-crosslink,.footer-explore-link,.product-page-contact>a,.product-page-contact .product-page-wa{transition:none}.product-page-card:hover,.product-page-crosslink:hover,.footer-explore-link:hover,.product-page-contact>a:hover,.product-page-contact .product-page-wa:hover{transform:none}}

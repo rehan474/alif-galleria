@@ -22,7 +22,9 @@ assert.deepEqual(
   questions
 );
 const sitemap = await readFile('sitemap.xml', 'utf8');
-assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]), [business.url]);
+const productSlugs = ['steel-doors-shivamogga', 'tata-pravesh-doors-shivamogga', 'upvc-windows-shivamogga', 'fibre-frp-wpc-doors-shivamogga', 'upvc-aluminium-partitions-louvers-shivamogga'];
+const productUrls = productSlugs.map(slug => `${business.url}${slug}/`);
+assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]), [business.url, ...productUrls]);
 assert(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(sitemap));
 const robots = await readFile('robots.txt', 'utf8');
 assert(robots.includes(`Sitemap: ${business.url}sitemap.xml`));
@@ -33,6 +35,7 @@ const llms = await readFile('llms.txt', 'utf8');
 assert(llms.includes('# Alif Galleria'));
 assert(llms.includes('https://www.alifgalleria.com/'));
 assert(llms.includes('google.com/maps/place/ALIF+GALLERIA'));
+for (const url of productUrls) assert(llms.includes(url), `llms.txt should list ${url}`);
 for (const match of html.matchAll(/(?:src|href|poster)="([^"#]+)"/g)) {
   const path = match[1].replace(/^\//, '');
   if (!/^(https?:|tel:|data:)/.test(path)) await access(path.split('?')[0]);
@@ -48,3 +51,24 @@ assert(html.includes('google.com/maps/embed?pb='));
 assert(html.includes('role="dialog" aria-modal="true"'));
 assert.equal((html.match(/<details>/g) || []).length, questions.length);
 console.log('Navigation anchors, map destination, gallery accessibility and FAQ checks passed.');
+
+// Product pages are static files; the build only regenerates index.html and icons, so it never overwrites them.
+for (const [index, slug] of productSlugs.entries()) {
+  const page = await readFile(`${slug}/index.html`, 'utf8');
+  const url = productUrls[index];
+  assert(page.includes(`rel="canonical" href="${url}"`), `${slug} canonical`);
+  assert.equal((page.match(/<h1>/g) || []).length, 1, `${slug} single h1`);
+  assert(page.includes('class="skip-link"'), `${slug} skip link`);
+  const pageSchema = JSON.parse(page.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+  const pageGraph = Object.fromEntries(pageSchema['@graph'].map(node => [node['@type'], node]));
+  for (const type of ['WebPage', 'BreadcrumbList', 'Service', 'FAQPage']) assert(pageGraph[type], `${slug} ${type} schema`);
+  assert.equal(pageGraph.Service.provider['@id'], 'https://www.alifgalleria.com/#business');
+  assert(!page.includes('aggregateRating'), `${slug} must not carry review schema`);
+  const visibleFaqs = [...page.matchAll(/<details><summary><span class="faq-number">\d+<\/span>(.*?)<span class="faq-plus"/g)].map(m => m[1]);
+  assert.deepEqual(pageGraph.FAQPage.mainEntity.map(item => item.name), visibleFaqs, `${slug} FAQ schema matches visible questions`);
+  for (const other of productSlugs.filter(item => item !== slug)) {
+    assert(page.includes(`href="/${other}/"`), `${slug} should cross-link ${other}`);
+  }
+  assert(html.includes(`href="/${slug}/"`), `Homepage should link to ${slug}`);
+}
+console.log('Product page canonical, schema, FAQ and internal-link checks passed.');
