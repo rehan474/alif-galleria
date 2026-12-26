@@ -1,6 +1,6 @@
 import {readFile, writeFile} from 'node:fs/promises';
 import {renderSite} from '../components/site.js';
-import {BUSINESS, products} from '../data/site.js';
+import {BUSINESS, GOOGLE, products} from '../data/site.js';
 import {writeIcons} from './icons.mjs';
 const origin = 'https://www.alifgalleria.com';
 const schema = {
@@ -23,7 +23,13 @@ const schema = {
   geo: {'@type': 'GeoCoordinates', latitude: 13.910869, longitude: 75.578156},
   areaServed: {'@type':'City', name:'Shivamogga'},
   mainEntityOfPage: `${origin}/`,
-  hasMap: 'https://www.google.com/maps?q=13.910869,75.578156',
+  hasMap: GOOGLE.mapsUrl,
+  sameAs: [GOOGLE.mapsUrl],
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
+    opens: '10:00', closes: '20:00'
+  },
   hasOfferCatalog: {
     '@type': 'OfferCatalog', name: 'Doors, windows, panels and fabrication',
     itemListElement: products.map(product => ({'@type': 'OfferCatalog', name: product.title}))

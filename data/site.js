@@ -1,3 +1,4 @@
+export const GOOGLE={mapsUrl:'https://www.google.com/maps/place/ALIF+GALLERIA/@13.9109049,75.578051,17z/data=!3m1!4b1!4m6!3m5!1s0x3bbba9ef0933bc81:0x937ac22f9a52a5a6!8m2!3d13.9109049!4d75.578051!16s%2Fg%2F11zxf0h0vv',embedUrl:'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3881.7749232959897!2d75.57547607477335!3d13.91090498731656!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bbba9ef0933bc81%3A0x937ac22f9a52a5a6!2sALIF%20GALLERIA!5e0!3m2!1sen!2sin!4v1766787159657!5m2!1sen!2sin',rating:'5.0',reviews:31};
 export const BUSINESS={name:'Alif Galleria',address:'Mattur Main Road, Urgadur Circle, Shivamogga - 577205',primary:'917619268754',secondary:'918762857645'};
 export const productDescriptions={
  'Luxurious Steel Doors':'A statement entrance with decorative detailing and a strong visual presence.',
